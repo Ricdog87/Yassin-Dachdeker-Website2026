@@ -1,0 +1,89 @@
+---
+import { site } from "../data/site";
+import Icon from "./Icon.astro";
+
+const nav = [
+  { href: "/leistungen", label: "Leistungen" },
+  { href: "/referenzen", label: "Referenzen" },
+  { href: "/ueber-uns", label: "Über uns" },
+  { href: "/kontakt", label: "Kontakt" },
+];
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+  <div class="container-x flex h-16 items-center justify-between gap-6 md:h-20">
+    <a href="/" class="flex items-center gap-3" aria-label={site.brandLong}>
+      <img src="/logo.svg" alt="" width="120" height="40" class="h-9 w-auto md:h-10" />
+      <span class="sr-only">{site.brandLong}</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Hauptnavigation">
+      {nav.map((item) => {
+        const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              active ? "bg-ink text-paper" : "text-ink/80 hover:text-ink hover:bg-line/60",
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={site.contact.phoneHref}
+        class="hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-ink-soft sm:inline-flex"
+      >
+        <Icon name="phone" class="h-4 w-4" />
+        {site.contact.phoneDisplay}
+      </a>
+      <a
+        href={site.contact.phoneHref}
+        class="inline-flex items-center justify-center rounded-full bg-ink p-2.5 text-paper sm:hidden"
+        aria-label="Anrufen"
+      >
+        <Icon name="phone" class="h-4 w-4" />
+      </a>
+      <button
+        type="button"
+        id="menu-toggle"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        class="inline-flex items-center justify-center rounded-full border border-line p-2.5 md:hidden"
+      >
+        <Icon name="menu" class="h-5 w-5" />
+        <span class="sr-only">Menü öffnen</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" hidden class="border-t border-line bg-paper md:hidden">
+    <nav class="container-x flex flex-col py-4" aria-label="Mobile Navigation">
+      {nav.map((item) => (
+        <a href={item.href} class="border-b border-line/60 py-3 text-base font-medium text-ink last:border-b-0">
+          {item.label}
+        </a>
+      ))}
+      <a href={site.contact.whatsappHref} class="mt-4 inline-flex items-center justify-center gap-2 rounded-full border border-line py-3 text-sm font-semibold">
+        <Icon name="whatsapp" class="h-4 w-4" /> WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    if (menu) menu.hidden = open;
+  });
+</script>

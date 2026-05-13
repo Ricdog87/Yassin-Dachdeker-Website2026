@@ -1,0 +1,53 @@
+---
+import { site } from "../data/site";
+import { services } from "../data/services";
+import Icon from "./Icon.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-ink text-paper">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <img src="/logo.svg" alt={site.brandLong} width="160" height="56" class="h-12 w-auto" />
+      <p class="mt-6 max-w-md text-sm text-paper/70 leading-relaxed">{site.shortDescription}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={site.contact.phoneHref} class="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink">
+          <Icon name="phone" class="h-4 w-4" /> {site.contact.phoneDisplay}
+        </a>
+        <a href={site.contact.whatsappHref} class="inline-flex items-center gap-2 rounded-full border border-paper/30 px-4 py-2 text-sm font-semibold">
+          <Icon name="whatsapp" class="h-4 w-4" /> WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-paper/60">Leistungen</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        {services.slice(0, 5).map((s) => (
+          <li><a href={`/leistungen#${s.slug}`} class="text-paper/80 transition hover:text-paper">{s.title}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-paper/60">Kontakt</h3>
+      <address class="mt-4 space-y-2 not-italic text-sm text-paper/80">
+        <div>{site.address.street}</div>
+        <div>{site.address.zip} {site.address.city}</div>
+        <div class="pt-2"><a href={site.contact.phoneHref} class="hover:text-paper">Tel. {site.contact.phoneDisplay}</a></div>
+        <div><a href={site.contact.emailHref} class="hover:text-paper">{site.contact.email}</a></div>
+      </address>
+    </div>
+  </div>
+
+  <div class="border-t border-paper/10">
+    <div class="container-x flex flex-col gap-3 py-6 text-xs text-paper/60 md:flex-row md:items-center md:justify-between">
+      <div>© {year} {site.legalName}. Alle Rechte vorbehalten.</div>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2">
+        <a href="/impressum" class="hover:text-paper">Impressum</a>
+        <a href="/datenschutz" class="hover:text-paper">Datenschutz</a>
+        <a href="/kontakt" class="hover:text-paper">Kontakt</a>
+      </nav>
+    </div>
+  </div>
+</footer>

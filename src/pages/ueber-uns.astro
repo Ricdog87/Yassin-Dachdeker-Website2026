@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import { site } from "../data/site";
+
+const values = [
+  { title: "Handwerk seit 1991",  text: "Drei Jahrzehnte Erfahrung im Rhein-Main-Gebiet — wir kennen jedes Dach und jede Bauordnung in der Region." },
+  { title: "Eigenes Team",        text: "Festangestellte Gesellen und Meister. Keine Tagelöhner, keine wechselnden Subunternehmer auf Ihrem Dach." },
+  { title: "Sauberkeit am Bau",   text: "Wir verlassen jede Baustelle so, wie wir sie betreten haben — geräumt, geputzt, kein Schrott liegt rum." },
+  { title: "Klare Worte",         text: "Wenn etwas nicht geht, sagen wir es. Wenn etwas länger dauert, melden wir uns. Versprechen halten wir." },
+] as const;
+---
+
+<Base
+  title="Über uns"
+  description="SOULTANA Gerüstbau GmbH — Meisterbetrieb aus Wiesbaden mit über 30 Jahren Erfahrung im Gerüstbau und Dachdecker-Handwerk."
+>
+  <section class="border-b border-line bg-paper py-20 md:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <span class="eyebrow">Über uns</span>
+        <h1 class="display mt-3 text-5xl sm:text-6xl md:text-7xl">Handwerk mit<br/>Haltung. <br/><span class="text-accent">Seit 1991.</span></h1>
+        <div class="prose mt-10 max-w-xl space-y-5 text-base text-ash leading-relaxed">
+          <p>
+            Die <strong class="text-ink">SOULTANA Gerüstbau GmbH</strong> ist ein
+            inhabergeführter Meisterbetrieb mit Sitz in Wiesbaden. Was 1991 als
+            kleiner Familienbetrieb begann, ist heute einer der erfahrensten
+            Ansprechpartner für Gerüstbau und Dachdecker-Arbeiten im Rhein-Main-Gebiet.
+          </p>
+          <p>
+            Geleitet wird das Unternehmen von <strong class="text-ink">{site.legal.geschaeftsfuehrer}</strong>.
+            Er ist nicht nur Geschäftsführer, sondern auch derjenige, der bei jedem Projekt
+            persönlich aufs Dach steigt — denn wer Verantwortung trägt, sollte wissen, wovon
+            er spricht.
+          </p>
+          <p>
+            Wir arbeiten ausschließlich mit festangestelltem, qualifiziertem Personal.
+            Unser Anspruch: ehrliche Beratung, faire Preise und eine Ausführung, die auch
+            in zehn Jahren noch dicht ist.
+          </p>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="sticky top-28 rounded-3xl border border-line bg-bone p-8">
+          <div class="flex items-center gap-3">
+            <Icon name="shield" class="h-6 w-6" />
+            <h2 class="text-xl font-semibold">Zertifizierungen</h2>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 text-accent" /> Eingetragener Meisterbetrieb (HwK Wiesbaden)</li>
+            <li class="flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 text-accent" /> Mitglied der Dachdecker-Innung Hessen</li>
+            <li class="flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 text-accent" /> Sachkundeschulung Gerüstbau (DIN EN 12811)</li>
+            <li class="flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 text-accent" /> Betriebshaftpflicht & Bauleistungsversicherung</li>
+            <li class="flex items-start gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 text-accent" /> Geprüfte Arbeitssicherheit (BG BAU)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bone py-20 md:py-28">
+    <div class="container-x">
+      <span class="eyebrow">Was uns wichtig ist</span>
+      <h2 class="display mt-3 text-4xl sm:text-5xl">Vier Versprechen.<br/>Jeden Tag.</h2>
+      <ul class="mt-12 grid gap-6 md:grid-cols-2">
+        {values.map((v, i) => (
+          <li class="rounded-2xl border border-line bg-paper p-8">
+            <div class="display text-5xl text-accent">{String(i + 1).padStart(2, "0")}</div>
+            <h3 class="mt-4 text-2xl">{v.title}</h3>
+            <p class="mt-3 text-sm text-ash leading-relaxed">{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCTA />
+</Base>

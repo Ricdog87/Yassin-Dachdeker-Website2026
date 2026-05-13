@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+---
+
+<section class="bg-ink py-20 text-paper md:py-28">
+  <div class="container-x">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow text-paper/60">Bereit anzufangen?</span>
+        <h2 class="display mt-3 text-4xl sm:text-5xl md:text-6xl">Kostenfreies Angebot in 24 Stunden.</h2>
+        <p class="mt-6 max-w-lg text-paper/70 leading-relaxed">
+          Sagen Sie uns, was ansteht — wir kommen vorbei, messen auf und schicken Ihnen
+          ein faires schriftliches Angebot. Unverbindlich, kostenfrei, mit Festpreisgarantie.
+        </p>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2 lg:gap-4">
+        <a href={site.contact.phoneHref} class="flex flex-col rounded-2xl bg-paper p-6 text-ink transition hover:scale-[1.01]">
+          <Icon name="phone" class="h-6 w-6" />
+          <div class="mt-6 text-xs uppercase tracking-wider text-ash">Anrufen</div>
+          <div class="display text-2xl">{site.contact.phoneDisplay}</div>
+        </a>
+        <a href={site.contact.whatsappHref} target="_blank" rel="noopener" class="flex flex-col rounded-2xl bg-[#25D366] p-6 text-white transition hover:scale-[1.01]">
+          <Icon name="whatsapp" class="h-6 w-6" />
+          <div class="mt-6 text-xs uppercase tracking-wider opacity-80">WhatsApp</div>
+          <div class="display text-2xl">Direkt schreiben</div>
+        </a>
+        <a href={site.contact.emailHref} class="flex flex-col rounded-2xl border border-paper/15 p-6 transition hover:bg-paper/5">
+          <Icon name="mail" class="h-6 w-6" />
+          <div class="mt-6 text-xs uppercase tracking-wider text-paper/60">E-Mail</div>
+          <div class="display text-2xl">{site.contact.email}</div>
+        </a>
+        <a href="/kontakt" class="flex flex-col rounded-2xl border border-paper/15 p-6 transition hover:bg-paper/5">
+          <Icon name="arrow" class="h-6 w-6" />
+          <div class="mt-6 text-xs uppercase tracking-wider text-paper/60">Formular</div>
+          <div class="display text-2xl">Anfrage senden</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

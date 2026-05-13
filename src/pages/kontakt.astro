@@ -1,0 +1,171 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Kontakt"
+  description="Kontaktieren Sie SOULTANA Gerüstbau GmbH in Wiesbaden — telefonisch, per WhatsApp, E-Mail oder direkt über das Anfrageformular."
+>
+  <section class="border-b border-line bg-paper py-20 md:py-28">
+    <div class="container-x">
+      <span class="eyebrow">Kontakt</span>
+      <h1 class="display mt-3 text-5xl sm:text-6xl md:text-7xl">Schreiben Sie uns.<br/>Wir hören zu.</h1>
+      <p class="mt-8 max-w-2xl text-lg text-ash leading-relaxed">
+        Egal ob akuter Schaden oder geplante Sanierung — wir melden uns innerhalb
+        eines Werktags zurück. Versprochen.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-bone py-20 md:py-28">
+    <div class="container-x grid gap-12 lg:grid-cols-12">
+      <aside class="space-y-4 lg:col-span-5">
+        <div class="rounded-2xl border border-line bg-paper p-7">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
+              <Icon name="phone" class="h-5 w-5" />
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-wider text-ash">Telefon</div>
+              <a href={site.contact.phoneHref} class="display text-2xl">{site.contact.phoneDisplay}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-paper p-7">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white">
+              <Icon name="whatsapp" class="h-5 w-5" />
+            </div>
+            <div>
+              <div class="text-xs uppercase tracking-wider text-ash">WhatsApp</div>
+              <a href={site.contact.whatsappHref} target="_blank" rel="noopener" class="display text-2xl">Direkt schreiben</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-paper p-7">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
+              <Icon name="mail" class="h-5 w-5" />
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs uppercase tracking-wider text-ash">E-Mail</div>
+              <a href={site.contact.emailHref} class="block truncate text-lg font-semibold">{site.contact.email}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-paper p-7">
+          <div class="flex items-start gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-paper">
+              <Icon name="pin" class="h-5 w-5" />
+            </div>
+            <address class="not-italic">
+              <div class="text-xs uppercase tracking-wider text-ash">Anschrift</div>
+              <div class="mt-1 font-semibold">{site.brandLong}</div>
+              <div class="text-sm text-ash">{site.address.street}</div>
+              <div class="text-sm text-ash">{site.address.zip} {site.address.city}</div>
+            </address>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-paper p-7">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
+              <Icon name="clock" class="h-5 w-5" />
+            </div>
+            <div class="text-xs uppercase tracking-wider text-ash">Öffnungszeiten</div>
+          </div>
+          <dl class="mt-4 space-y-1 text-sm">
+            {site.hours.map((h) => (
+              <div class="flex justify-between gap-4 border-b border-line/80 py-2 last:border-b-0">
+                <dt class="text-ash">{h.day}</dt>
+                <dd class="font-medium">{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-7">
+        <form
+          name="kontakt"
+          method="POST"
+          action="/danke"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="rounded-3xl border border-line bg-paper p-7 md:p-10"
+        >
+          <input type="hidden" name="form-name" value="kontakt" />
+          <p hidden><label>Nicht ausfüllen: <input name="bot-field" /></label></p>
+
+          <h2 class="display text-3xl sm:text-4xl">Anfrage senden</h2>
+          <p class="mt-2 text-sm text-ash">Wir melden uns innerhalb eines Werktags zurück.</p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-xs font-semibold uppercase tracking-wider text-ash">Name *</span>
+              <input required name="name" type="text" class="mt-1.5 w-full rounded-xl border border-line bg-bone px-4 py-3 text-sm focus:border-ink focus:bg-paper focus:outline-none" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold uppercase tracking-wider text-ash">Telefon</span>
+              <input name="telefon" type="tel" class="mt-1.5 w-full rounded-xl border border-line bg-bone px-4 py-3 text-sm focus:border-ink focus:bg-paper focus:outline-none" />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-ash">E-Mail *</span>
+              <input required name="email" type="email" class="mt-1.5 w-full rounded-xl border border-line bg-bone px-4 py-3 text-sm focus:border-ink focus:bg-paper focus:outline-none" />
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-ash">Worum geht's?</span>
+              <select name="anliegen" class="mt-1.5 w-full rounded-xl border border-line bg-bone px-4 py-3 text-sm focus:border-ink focus:bg-paper focus:outline-none">
+                <option>Gerüstbau</option>
+                <option>Dachdeckerei / Neueindeckung</option>
+                <option>Dachreparatur</option>
+                <option>Wärmedämmung</option>
+                <option>Bauklempnerei</option>
+                <option>Photovoltaik</option>
+                <option>Dachfenster</option>
+                <option>Inspektion / Wartung</option>
+                <option>Sonstiges</option>
+              </select>
+            </label>
+            <label class="block sm:col-span-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-ash">Ihre Nachricht *</span>
+              <textarea required name="nachricht" rows="5" class="mt-1.5 w-full rounded-xl border border-line bg-bone px-4 py-3 text-sm focus:border-ink focus:bg-paper focus:outline-none"></textarea>
+            </label>
+            <label class="flex items-start gap-3 sm:col-span-2">
+              <input required type="checkbox" name="datenschutz" class="mt-1 h-4 w-4 accent-black" />
+              <span class="text-xs text-ash leading-relaxed">
+                Ich habe die <a href="/datenschutz" class="underline">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung der Anfrage zu.
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary mt-8 w-full sm:w-auto">
+            Anfrage senden
+            <Icon name="arrow" class="h-4 w-4" />
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper py-20">
+    <div class="container-x">
+      <span class="eyebrow">Standort</span>
+      <h2 class="display mt-3 text-3xl sm:text-4xl">So finden Sie uns.</h2>
+      <div class="mt-8 overflow-hidden rounded-3xl border border-line">
+        <iframe
+          title="Standort SOULTANA Gerüstbau GmbH"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=8.20%2C50.06%2C8.30%2C50.10&layer=mapnik&marker=50.0782%2C8.2398"
+          loading="lazy"
+          class="h-[420px] w-full"
+          style="border: 0;"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

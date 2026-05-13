@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+
+const usps = [
+  { icon: "shield", title: "Meisterbetrieb", text: "Eingetragen bei der Handwerkskammer Wiesbaden. Qualität nach DIN-Norm und VOB." },
+  { icon: "clock",  title: "Schnelle Reaktion", text: "Sturmschaden? Wasserschaden? Wir sind innerhalb von 24 Stunden vor Ort." },
+  { icon: "check",  title: "Fester Ansprechpartner", text: "Vom Angebot bis zur Abnahme — ein Meister, eine Telefonnummer, klare Worte." },
+  { icon: "star",   title: "Faire Festpreise", text: "Transparentes schriftliches Angebot. Keine Überraschungen auf der Schlussrechnung." },
+] as const;
+---
+
+<section class="border-y border-line bg-paper py-20">
+  <div class="container-x">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      {usps.map((u) => (
+        <div>
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-ink text-paper">
+            <Icon name={u.icon} class="h-6 w-6" />
+          </div>
+          <h3 class="mt-6 text-xl">{u.title}</h3>
+          <p class="mt-2 text-sm text-ash leading-relaxed">{u.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

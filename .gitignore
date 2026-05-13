@@ -1,4 +1,13 @@
 
+# Build output
+dist/
+.astro/
+
+# Env
+.env
+.env.local
+.env.*.local
+
 # Playwright
 node_modules/
 /test-results/
