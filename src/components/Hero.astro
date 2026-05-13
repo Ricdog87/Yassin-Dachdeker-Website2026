@@ -59,26 +59,16 @@ import { site } from "../data/site";
     </div>
 
     <div class="relative lg:col-span-5">
-      <div class="relative aspect-[4/5] overflow-hidden rounded-3xl border border-paper/10 bg-gradient-to-br from-paper/5 to-paper/0">
-        <svg viewBox="0 0 400 500" class="h-full w-full" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stop-color="#262626"/>
-              <stop offset="100%" stop-color="#0a0a0a"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="500" fill="url(#sky)"/>
-          <g stroke="#fafaf9" stroke-width="1.5" fill="none" opacity="0.85">
-            <path d="M40 460 V120 H360 V460"/>
-            <path d="M40 120 L200 40 L360 120"/>
-            <path d="M40 200 H360 M40 280 H360 M40 360 H360"/>
-            <path d="M120 120 V460 M200 120 V460 M280 120 V460"/>
-            <circle cx="120" cy="200" r="4" fill="#f59e0b" stroke="none"/>
-            <circle cx="200" cy="280" r="4" fill="#f59e0b" stroke="none"/>
-            <circle cx="280" cy="360" r="4" fill="#f59e0b" stroke="none"/>
-          </g>
-          <path d="M180 40 L220 40 L210 90 L190 90 Z" fill="#f59e0b" opacity="0.9"/>
-        </svg>
+      <div class="relative aspect-[4/5] overflow-hidden rounded-3xl border border-paper/10">
+        <img
+          src="/img/hero.jpg"
+          alt="Bauarbeiter auf einem Gerüst — SOULTANA Gerüstbau"
+          class="absolute inset-0 h-full w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+          width="800" height="1000"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
         <div class="absolute bottom-5 left-5 right-5 rounded-2xl bg-paper/95 p-4 text-ink shadow-card">
           <div class="flex items-center gap-3">
             <div class="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper">
